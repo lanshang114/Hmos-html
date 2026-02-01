@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mh OS 登录</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+        background: #58a9ff; /* 接近截图的蓝色 */
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* 中间的主卡片 */
+    .login-card {
+        width: 380px;
+        background: white;
+        border-radius: 30px;
+        padding: 50px 40px;
+        box-shadow: 0px 20px 40px rgba(0,0,0,0.15);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: fadeIn 0.7s ease;
+    }
+
+    /* 图标方块 */
+    .icon-box {
+        width: 80px;
+        height: 80px;
+        background: #e9f2ff;
+        border-radius: 22px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        font-size: 40px;
+        color: #408cff;
+    }
+
+    /* Mh OS 字样 */
+    .os-title {
+        font-size: 26px;
+        color: #2d5cff;
+        margin-bottom: 35px;
+        font-weight: 600;
+    }
+
+    /* 输入框样式 */
+    .input-box {
+        width: 100%;
+        background: #e9f2ff;
+        border-radius: 12px;
+        padding: 14px 16px;
+        border: none;
+        outline: none;
+        font-size: 15px;
+        margin-bottom: 20px;
+        transition: 0.2s;
+    }
+
+    .input-box:focus {
+        background: #dbe8ff;
+    }
+
+    /* 登录按钮 */
+    .login-btn {
+        width: 100%;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 14px;
+        text-align: center;
+        font-size: 16px;
+        color: #2d5cff;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+
+    .login-btn:hover {
+        background: #f3f6ff;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+</style>
+</head>
+
+<body>
+
+    <!-- 主界面卡片 -->
+    <div class="login-card">
+        
+        <div class="icon-box">□</div>
+
+        <div class="os-title">Ls OS</div>
+
+        <form id="loginForm">
+            <input type="text" id="username" class="input-box" placeholder="用户名" required>
+            <input type="password" id="password" class="input-box" placeholder="密码" required>
+            <button type="submit" class="login-btn">登录</button>
+        </form>
+    </div>
+
+<script>
+// 模拟的用户数据库（你可以改成多个）
+const users = {
+    "admin": "123456",
+    "test": "test123"
+};
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    // 判断用户名是否存在
+    if(!(username in users)) {
+        alert("❌ 用户不存在！");
+        return;
+    }
+
+    // 判断密码是否匹配
+    if(users[username] !== password) {
+        alert("❌ 密码错误！");
+        return;
+    }
+
+    // 登录成功
+    alert("✅ 登录成功！正在进入系统…");
+
+    // 跳转到主界面（你可以自定义）
+    window.location.href = "home.html";
+});
+</script>
+
+</body>
+</html>
